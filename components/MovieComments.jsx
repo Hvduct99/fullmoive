@@ -1,5 +1,6 @@
 'use client';
 import { useState, useEffect } from 'react';
+import { getSessionUser } from '../lib/clientSession';
 import { MessageSquare, Send, Star, Trash2, Edit3, X, Check } from 'lucide-react';
 
 export default function MovieComments({ movieSlug, movieName }) {
@@ -15,10 +16,7 @@ export default function MovieComments({ movieSlug, movieName }) {
   const [editRating, setEditRating] = useState(0);
 
   useEffect(() => {
-    fetch('/api/auth/session')
-      .then(r => r.json())
-      .then(data => setUserSession(data.user))
-      .catch(() => {});
+    getSessionUser().then((u) => setUserSession(u));
   }, []);
 
   const fetchComments = async () => {

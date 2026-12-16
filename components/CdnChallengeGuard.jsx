@@ -38,6 +38,10 @@ if (typeof window !== 'undefined' && !window.__gzFetchPatched) {
     const res = await original(input, init);
     try {
       const url = new URL(typeof input === 'string' ? input : input?.url || String(input), window.location.href);
+      // Request chuyển trang của Next (RSC, có ?_rsc=): Next tự chuyển hẳn sang trang ĐÍCH khi nhận
+      // HTML thay vì dữ liệu RSC → để Next lo. Nếu ta reload ở đây, trình duyệt có thể tải lại
+      // trang CŨ, người dùng phải bấm lại lần nữa.
+      if (url.searchParams.has('_rsc')) return res;
       if (url.origin === window.location.origin && looksLikeChallenge(res)) {
         console.warn('[cdn] Request bị CDN chặn kiểm tra, tải lại trang để xác minh:', url.pathname);
         reloadOnce();

@@ -6,6 +6,7 @@ import { useState, useEffect, useRef } from 'react';
 import { useLanguage } from './LanguageContext';
 import AdminNotifyBell from './AdminNotifyBell';
 import { useRouter } from 'next/navigation';
+import { getSessionUser } from '../lib/clientSession';
 
 const Header = () => {
   const { lang, toggleLang, t } = useLanguage();
@@ -27,19 +28,7 @@ const Header = () => {
 
   useEffect(() => {
     const checkSession = async () => {
-      try {
-        const res = await fetch('/api/auth/session', { cache: 'no-store' });
-        if (!res.ok) { setUserSession(null); return; }
-        const data = await res.json();
-        if (data.user && data.user.id) {
-          setUserSession(data.user);
-        } else {
-          setUserSession(null);
-        }
-      } catch (err) {
-        console.error('Session check failed:', err);
-        setUserSession(null);
-      }
+      setUserSession(await getSessionUser());
     };
 
     checkSession();

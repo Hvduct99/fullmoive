@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
+import { getSessionUser } from '../lib/clientSession';
 import { Home, LayoutDashboard, UserCircle, History } from 'lucide-react';
 
 export default function MobileUserBar() {
@@ -11,10 +12,7 @@ export default function MobileUserBar() {
 
   // Chỉ kiểm tra phiên 1 lần (không gọi lại mỗi lần chuyển trang → bớt request, tránh bị CDN nghi là bot)
   useEffect(() => {
-    fetch('/api/auth/session', { cache: 'no-store' })
-      .then(r => r.json())
-      .then(d => setLoggedIn(!!d.user))
-      .catch(() => {});
+    getSessionUser().then((u) => setLoggedIn(!!u));
   }, []);
 
   if (!loggedIn) return null;

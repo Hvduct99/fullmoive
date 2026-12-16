@@ -1,6 +1,7 @@
 'use client';
 import Link from 'next/link';
 import { useState, useEffect } from 'react';
+import { getSessionUser } from '../lib/clientSession';
 
 const AuthBanner = () => {
   const [isLoggedIn, setIsLoggedIn] = useState(false); // default false = show banner immediately for guests
@@ -8,15 +9,8 @@ const AuthBanner = () => {
 
   useEffect(() => {
     const check = async () => {
-      try {
-        const res = await fetch('/api/auth/session');
-        const data = await res.json();
-        setIsLoggedIn(!!data.user);
-      } catch {
-        setIsLoggedIn(false);
-      } finally {
-        setChecked(true);
-      }
+      setIsLoggedIn(!!(await getSessionUser()));
+      setChecked(true);
     };
     check();
   }, []);
@@ -72,15 +66,8 @@ export const AuthBottomCTA = () => {
 
   useEffect(() => {
     const check = async () => {
-      try {
-        const res = await fetch('/api/auth/session');
-        const data = await res.json();
-        setIsLoggedIn(!!data.user);
-      } catch {
-        setIsLoggedIn(false);
-      } finally {
-        setChecked(true);
-      }
+      setIsLoggedIn(!!(await getSessionUser()));
+      setChecked(true);
     };
     check();
   }, []);

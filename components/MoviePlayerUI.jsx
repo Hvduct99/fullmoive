@@ -4,6 +4,7 @@ import { useEffect } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import MovieComments from './MovieComments';
+import FastPlayer from './FastPlayer';
 
 // "45 phút/tập", "1 giờ 30 phút", "120 Phút" → giây. Không rõ → mặc định 45' (bộ) / 100' (lẻ)
 function parseEpisodeSeconds(time, isSeries) {
@@ -94,15 +95,13 @@ export default function MoviePlayerUI({ movie, currentEpisode, episodeList, curr
         </div>
 
         {/* Player Container */}
-        <div className="relative w-full aspect-video bg-black rounded-lg overflow-hidden shadow-lg border border-gray-800 mb-6 group">
-            <iframe 
-                src={currentEpisode.link_embed} 
-                frameBorder="0" 
-                allowFullScreen 
-                className="absolute top-0 left-0 w-full h-full"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-            ></iframe>
-        </div>
+        <FastPlayer
+            key={currentEpisode.slug}
+            src={currentEpisode.link_m3u8}
+            embed={currentEpisode.link_embed}
+            poster={movie.thumb_url || movie.poster_url}
+            resumeKey={`${movie.slug}/${currentEpisode.slug}`}
+        />
 
         {/* Episode Server List */}
         <div className="bg-[#1a1a1a] p-4 rounded-lg">
