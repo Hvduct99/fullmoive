@@ -2,6 +2,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { getMovieDetail } from '../../../lib/services';
 import MovieDetailInfo from '../../../components/MovieDetailInfo';
+import { warmVideoHosts } from '../../../lib/videoHints';
 
 
 export const revalidate = 3600;
@@ -48,6 +49,8 @@ export default async function MovieDetail({ params }) {
       </div>
     );
   }
+
+  warmVideoHosts(movie);
 
   return (
     <MovieDetailInfo movie={movie} />

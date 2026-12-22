@@ -1,6 +1,7 @@
 import { getMovieDetail } from '../../../../lib/services';
 import MoviePlayerUI from '../../../../components/MoviePlayerUI';
 import Link from 'next/link';
+import { preloadEpisode, warmVideoHosts } from '../../../../lib/videoHints';
 
 export const revalidate = 3600;
 
@@ -64,6 +65,9 @@ export default async function WatchPage({ params }) {
       </div>
     );
   }
+
+  preloadEpisode(currentEpisode);
+  warmVideoHosts(movie);
 
   return (
     <div className="container mx-auto px-0 md:px-4 py-4">
